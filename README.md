@@ -15,9 +15,11 @@ In questa lezione imparerai a **visualizzare, copiare, spostare, eliminare file*
 Apri il terminale e lancia lo script di setup per creare i file e le cartelle necessarie agli esercizi:
 
 ```bash
-cd /workspaces/Lezione_Bash02
+cd /workspaces/*Lezione_Bash02*
 bash setup.sh
 ```
+
+> **Nota:** il nome esatto della tua cartella potrebbe essere diverso da `Lezione_Bash02` (ad esempio `Lezione_Bash02-tuonome`). Il carattere jolly `*` nel comando `cd` seleziona automaticamente la cartella giusta — lo imparerai nel Blocco 5!
 
 Se durante gli esercizi combini qualche guaio e vuoi ricominciare, puoi rilanciare lo script in qualsiasi momento: cancellerà tutto e ricreerà l'ambiente da zero.
 
@@ -62,7 +64,7 @@ less appunti_reti.txt               # scorri il file (frecce su/giù, q per usci
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/documenti
+cd /workspaces/*Lezione_Bash02*/esercizi/documenti
 
 cat appunti_reti.txt
 
@@ -95,7 +97,7 @@ tail -n 5 todo.txt
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/log
+cd /workspaces/*Lezione_Bash02*/esercizi/log
 
 head -n 5 server.log
 # Output:
@@ -155,7 +157,7 @@ cp -r progetti/ backup_progetti/     # copia un'intera directory
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/documenti
+cd /workspaces/*Lezione_Bash02*/esercizi/documenti
 
 cp appunti_reti.txt appunti_reti_backup.txt
 
@@ -181,7 +183,7 @@ ls ../backup/
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi
+cd /workspaces/*Lezione_Bash02*/esercizi
 
 cp -r progetti/ backup/progetti
 
@@ -237,7 +239,7 @@ mv *.txt /cartella/                   # sposta tutti i .txt
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/documenti
+cd /workspaces/*Lezione_Bash02*/esercizi/documenti
 
 mv todo.txt attivita.txt
 
@@ -269,7 +271,7 @@ ls ../archivio/
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/progetti/webapp
+cd /workspaces/*Lezione_Bash02*/esercizi/progetti/webapp
 
 mv app.js main.js
 
@@ -324,7 +326,7 @@ rm -r cartella/              # elimina cartella e tutto il contenuto
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/archivio
+cd /workspaces/*Lezione_Bash02*/esercizi/archivio
 
 rm note.txt
 
@@ -341,6 +343,8 @@ ls
 
 ### Esercizio 4.2
 
+> **Nuovo comando:** `touch <file>` crea un file vuoto. Se il file esiste già, ne aggiorna la data di modifica senza cambiarne il contenuto.
+
 1. Crea una directory temporanea `esercizi/temp` con dentro due file (`a.txt` e `b.txt`)
 2. Elimina l'intera directory `temp` con un solo comando
 3. Verifica che sia stata rimossa
@@ -349,7 +353,7 @@ ls
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi
+cd /workspaces/*Lezione_Bash02*/esercizi
 
 mkdir temp
 touch temp/a.txt temp/b.txt
@@ -404,7 +408,7 @@ Le wildcards funzionano con qualsiasi comando: `ls`, `cp`, `mv`, `rm`, `cat`, ec
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/archivio
+cd /workspaces/*Lezione_Bash02*/esercizi/archivio
 
 ls *.jpg
 # Output: foto_milano_2023.jpg  foto_napoli_2024.jpg  foto_roma_2023.jpg  foto_roma_2024.jpg
@@ -431,7 +435,7 @@ ls *2024*
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/archivio
+cd /workspaces/*Lezione_Bash02*/esercizi/archivio
 
 cp *.jpg ../backup/
 
@@ -484,8 +488,9 @@ Salvare l'output di un comando in un file, oppure usare un file come input per u
 
 ### Ingredienti
 
-| Operatore | Descrizione |
+| Operatore / Comando | Descrizione |
 |-----------|-------------|
+| `echo <testo>` | Stampa una riga di testo sul terminale |
 | `>` | Redirige l'output in un file (**sovrascrive** se esiste) |
 | `>>` | Redirige l'output in un file (**aggiunge in coda** se esiste) |
 | `<` | Usa un file come input per un comando |
@@ -515,7 +520,7 @@ cat < saluto.txt             # legge saluto.txt come input di cat
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/sandbox
+cd /workspaces/*Lezione_Bash02*/esercizi/sandbox
 
 echo "mela" > frutti.txt
 echo "banana" >> frutti.txt
@@ -543,7 +548,7 @@ cat frutti.txt
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/archivio
+cd /workspaces/*Lezione_Bash02*/esercizi/archivio
 
 ls *.jpg > ../sandbox/elenco_foto.txt
 ls *.pdf >> ../sandbox/elenco_foto.txt
@@ -574,7 +579,7 @@ cat ../sandbox/elenco_foto.txt
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/log
+cd /workspaces/*Lezione_Bash02*/esercizi/log
 
 head -n 5 server.log > ../sandbox/log_estratto.txt
 tail -n 3 server.log >> ../sandbox/log_estratto.txt
@@ -634,7 +639,7 @@ La pipeline è come una catena di montaggio: ogni comando prende il risultato de
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/log
+cd /workspaces/*Lezione_Bash02*/esercizi/log
 
 cat server.log | grep "ERROR"
 # Output:
@@ -666,7 +671,7 @@ cat ../sandbox/solo_info.txt
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi/log
+cd /workspaces/*Lezione_Bash02*/esercizi/log
 
 cat accessi.log | grep "fallito"
 # Output:
@@ -703,14 +708,14 @@ cat accessi.log | grep "login" | awk '{print $3}' | sort | uniq
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-ls /workspaces/Lezione_Bash02/esercizi/archivio/*.jpg | wc -l
+ls /workspaces/*Lezione_Bash02*/esercizi/archivio/*.jpg | wc -l
 # Output: 4
 
-cat /workspaces/Lezione_Bash02/esercizi/documenti/appunti_reti.txt | grep "livello"
+cat /workspaces/*Lezione_Bash02*/esercizi/documenti/appunti_reti.txt | grep "livello"
 # Output:
 # Ogni livello comunica solo con il livello adiacente.
 
-grep "database" /workspaces/Lezione_Bash02/esercizi/log/server.log | wc -l
+grep "database" /workspaces/*Lezione_Bash02*/esercizi/log/server.log | wc -l
 # Output: 4
 ```
 
@@ -732,7 +737,7 @@ Copia tutti i file di testo (`.txt`) dalla cartella `documenti` nella cartella `
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi
+cd /workspaces/*Lezione_Bash02*/esercizi
 
 cp documenti/*.txt backup/
 
@@ -752,7 +757,7 @@ In un solo comando (usando pipeline), conta quante righe di `accessi.log` riguar
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-grep "192.168.1.100" /workspaces/Lezione_Bash02/esercizi/log/accessi.log | wc -l
+grep "192.168.1.100" /workspaces/*Lezione_Bash02*/esercizi/log/accessi.log | wc -l
 # Output: 4
 ```
 
@@ -774,7 +779,7 @@ Usa solo `echo`, `ls`, `head` e i reindirizzamenti `>` e `>>`.
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi
+cd /workspaces/*Lezione_Bash02*/esercizi
 
 echo "=== REPORT ===" > sandbox/report.txt
 ls archivio/ >> sandbox/report.txt
@@ -811,7 +816,7 @@ Analizzando `accessi.log`:
 <summary>Solo dopo aver svolto l'esercizio, apri qui per vedere la soluzione</summary>
 
 ```bash
-cd /workspaces/Lezione_Bash02/esercizi
+cd /workspaces/*Lezione_Bash02*/esercizi
 
 grep "fallito" log/accessi.log > sandbox/tentativi_falliti.txt
 
@@ -846,6 +851,8 @@ cat sandbox/tentativi_falliti.txt
 | `rm <file>` | Elimina un file |
 | `rm -i <file>` | Elimina con conferma |
 | `rm -r <dir>` | Elimina directory e contenuto |
+| `touch <file>` | Crea un file vuoto |
+| `echo <testo>` | Stampa una riga di testo |
 | `grep <pattern> <file>` | Filtra righe che contengono il pattern |
 | `wc -l` | Conta le righe |
 | `sort` | Ordina le righe |

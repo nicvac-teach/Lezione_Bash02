@@ -10,8 +10,8 @@
 echo "🔧 Creazione ambiente di esercitazione..."
 echo ""
 
-# Directory base
-BASE_DIR="/workspaces/Lezione_Bash02"
+# Directory base (rilevata automaticamente dalla posizione dello script)
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Pulizia ambiente precedente (se esiste)
 rm -rf "$BASE_DIR/esercizi"
