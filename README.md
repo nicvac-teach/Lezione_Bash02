@@ -1,4 +1,4 @@
-> ** Come leggere questa guida:** per visualizzare correttamente il contenuto di questo file, nell'Explorer di VS Code fai **tasto destro** su `README.md` e scegli **"Open Preview"**.
+> **Come leggere questa guida:** per visualizzare correttamente il contenuto di questo file, nell'Explorer di VS Code fai **tasto destro** su `README.md` e scegli **"Open Preview"**.
 
 ---
 
